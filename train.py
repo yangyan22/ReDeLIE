@@ -111,7 +111,7 @@ def train(epoch, perceptual_data_loader):
             mask1 = mask1 * 2 - 1
             N = N1 * mask1
 
-        r2 = random.random() - 0.5
+        r2 = random.uniform(-0.5, 0.5)
         input2 = input1 + N.detach()
         L2, R2, v2, _ = model(input2)
         input3 = (input1 / torch.pow(L1, r2))
