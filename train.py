@@ -111,7 +111,7 @@ def train(epoch, perceptual_data_loader):
             mask1 = mask1 * 2 - 1
             N = N1 * mask1
 
-        r2 = random.uniform(-0.5, 0.5)
+        r2 = random.uniform(-1, 1)
         input2 = input1 + N.detach()
         L2, R2, v2, _ = model(input2)
         input3 = (input1 / torch.pow(L1, r2))
@@ -129,7 +129,7 @@ def train(epoch, perceptual_data_loader):
         loss6 = kl_loss(features_L, mean_features)
 
         # overall loss 
-        loss = loss1 * 1 + loss2 * 1 + loss3 * 1 + loss4 * 0.75 + loss5 * 0.01 + loss6 * 0.01
+        loss = loss1 * 1 + loss2 * 1 + loss3 * 1 + loss4 * 0.75 + loss5 * 0.015 + loss6 * 0.01
 
         optimizer.zero_grad()
         loss.backward()
